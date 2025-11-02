@@ -1,0 +1,162 @@
+Assignment Task 1:
+    public static void mostWater( Integer[] height ){
+
+        //TO DO
+        int left_most_height= 0;
+        int right_most_height= height.length-1;
+        int max_area = 0;
+        
+        while (left_most_height<right_most_height) {
+            // with 2 pointers, check the left and right heights and set and variable with that, and check for their difference and make area combitionation. 
+            int current_height;
+            if (height[left_most_height] < height[right_most_height]) {
+                current_height=height[left_most_height];
+            }
+            else{
+                current_height =height[right_most_height];
+            }
+            // area calculation.
+            int index_difference = right_most_height-left_most_height;
+            int temp_area = current_height*index_difference;
+            // check and update max_area
+            if(temp_area>max_area){
+                max_area = temp_area; 
+            }
+            // moving the pointer, by comaparing the left and right height.
+            if (height[left_most_height]<height[right_most_height]) {
+                left_most_height++;
+            }
+            else{
+                right_most_height--;
+            }
+
+        }
+        System.out.println(max_area);
+
+    }
+
+Assignment Task 2:
+
+    public static Integer rowRotation( Integer examWeek, String[][] matrix ){
+
+        //For this task you don"t need to create new arrays
+        //After rotation the Matrix should be printed inside the method
+        //Only the integer row number is to be returned
+
+        //TO DO
+        int rows = matrix.length;
+        int cols =  matrix[0].length;
+        int shift = examWeek%rows;
+        System.out.println(shift);
+
+        for(int r=0; r<shift; r++){
+            // store the last row in a temp array 
+            String[] temp_arr = matrix[rows-1];
+            // swap from the back.
+            for (int i = rows-1; i > 0; i--) {
+                matrix[i] = matrix[i - 1];
+            }
+            // last row to top
+            matrix[0] = temp_arr;
+        } 
+        
+        int friend_row = 0;
+        for(int i=0;i<rows;i++){
+            for(int j=0;j<cols;j++){
+                if("AA" == (matrix[i][j])){
+                    friend_row = i;
+                    break;
+                }
+            }
+        }
+        //printing out the array.
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                System.out.print("| "+matrix[i][j]+" ");
+            }
+            System.out.println("|");
+            System.out.println();
+        }
+
+        return friend_row;
+    }
+
+Assignment Task 3:
+
+    public static Integer[][] compressMatrix( Integer[][] matrix ){
+
+        //For this task you'll need to create new 2D array
+
+        //TO DO
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+
+        int new_row = rows/2;
+        int new_cols = cols/2;
+
+        Integer[][] new_arr = new Integer[new_row][new_cols];
+        // go to index 0, then jump to 2 
+        for(int i=0; i< rows; i+=2){
+            for (int j = 0; j < cols; j+=2) {
+                // start from 0 collect near by elements then jump to 3 element of col. 
+                int top_left = matrix[i][j];
+                int top_right = matrix[i][j+1];
+                int bottom_left = matrix[i+1][j];
+                int bottom_right = matrix[i+1][j+1];
+                int sum = top_left+top_right+bottom_left+bottom_right;
+
+                
+                new_arr[i/2][j/2] = sum;
+            }
+        }
+        //remove the line below and return the newly created Compressed 2D matrix
+        return new_arr;
+    }
+
+
+Assignment Task 4:
+    public static void playGame( Integer[][] arena ){
+        
+        //For this task you don't need to create any new 2D array
+        //just print the result inside the function
+        
+        //TO DO
+
+
+        // first I need check for a player block, which means I have to go throught every and coloum, then check the adjects blocks for 2s and totals the points
+        int rows = arena.length;
+        int cols = arena[0].length;
+        int t_points = 0;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                int current_val = arena[i][j];
+                if(current_val%50==0&&current_val!=0){
+                //   played block identified and current point variable to store the values 
+                    int points = 0;
+                    // check for up,down,left&right block
+                    if(i>0&&arena[i-1][j]==2){
+                        points+=2;
+                    }
+                    if(i<rows-1&&arena[i+1][j]==2){
+                        points+=2;
+                    }
+                    if(j>0&&arena[i][j-1]==2){
+                        points+=2;
+                    }
+                    if(j<cols-1&&arena[i][j+1]==2){
+                        points+=2;
+                    }
+                    t_points+=points;
+                }
+            }
+        }
+        
+        System.out.println("Points Gained: "+t_points);
+        if(t_points>=10){
+            System.out.println("Your team has survived the game.");
+        }else{
+            System.out.println("Your team is out");
+        }
+
+    }

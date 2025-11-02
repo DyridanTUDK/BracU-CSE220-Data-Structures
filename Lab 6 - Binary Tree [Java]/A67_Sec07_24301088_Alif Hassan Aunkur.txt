@@ -1,0 +1,95 @@
+Assignment 6
+//Task 4
+public class Task4 {
+
+    public static void swapChild( BTNode root, int lvl, int M ){
+        if(root==null||lvl>=M) return;
+        BTNode tmp =  root.left;
+        root.left =  root.right;
+        root.right =  tmp;
+
+        swapChild(root.left, lvl+1, M);
+        swapChild(root.right, lvl+1, M);
+    }
+
+}
+//Task 5 
+public class Task5 {
+
+    public static Integer subtractSummation( BTNode root ){
+        return left(root.left) - left(root.right); 
+    }
+    public static Integer left(BTNode root){
+        if(root==null) return 0;
+        Integer sum  = (Integer) root.elem;
+        return sum + left(root.left) + left(root.right);
+    }
+}
+//Task 6
+public class Task6 {
+
+    public static Integer levelSum( BTNode root ){
+        //TO DO
+        return travAdd(root, 1);
+    }
+    private static Integer travAdd(BTNode node , int lvl){
+        if(node==null) return 0;
+        int nodeval = (Integer) node.elem;
+        int currsum;
+        if (lvl%2!=0) {
+            currsum = -nodeval;
+        }
+        else{
+            currsum = + nodeval;
+        }
+
+        return currsum+travAdd(node.left, lvl+1)+travAdd(node.right, lvl+1);
+    }
+}
+
+Assignment 7
+// Task 4
+public class Task4 {
+    public static Integer rangeSum( BSTNode root, Integer low, Integer high ){
+        if(root==null) return 0;
+        if ((Integer)root.elem<low) {
+            return rangeSum(root.right, low, high);
+        }
+        if ((Integer)root.elem>high) {
+            return rangeSum(root.right, low, high);
+        }
+        return root.elem+rangeSum(root.left, low, high)+rangeSum(root.right, low, high); // remove this line
+    }
+}
+//Task 5
+public class Task5 {
+
+    public static Integer mirrorSum( BSTNode root ){
+        if (root==null) {
+            return 0;
+        }
+        return mirrorSumHelper(root.left, root.right);
+    }
+    public static Integer mirrorSumHelper(BSTNode left, BSTNode right){
+        if (left==null||right==null) return 0;
+        Integer sum = left.elem + right.elem;
+        sum+= mirrorSumHelper(left.left, right.right);
+        sum+= mirrorSumHelper(left.right, right.left);
+        return sum;
+
+    }
+
+}
+//Task 6
+public class Task6 {
+    public static Boolean isBST( BSTNode root ){
+        return check(root, Integer.MIN_VALUE, Integer.MAX_VALUE); 
+    }
+    public static boolean check(BSTNode node, int min, int max){
+        if(node == null) return true;
+        if ((Integer)node.elem<=min||node.elem>=max) {
+            return false;
+        }
+        return check(node.left, min, (Integer)node.elem)&& check(node.right, (Integer)node.elem, max);
+    }
+}

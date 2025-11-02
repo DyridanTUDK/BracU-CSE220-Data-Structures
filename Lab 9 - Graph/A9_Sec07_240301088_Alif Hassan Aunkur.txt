@@ -1,0 +1,461 @@
+//Task0a
+public class Task0a {
+        public int V;
+        private int[][] matrix;
+
+        public Task0a(int vertices){
+            this.V = vertices;
+            this.matrix = new int[vertices][vertices];
+        }
+        public void addEdge(int u, int v){
+            if(u<0||v<0||u>=V||v>=V||u==v) return;
+            matrix[u][v] = 1;
+        } 
+        public void printMatrix(){
+            System.out.println("Adjacency Matrix");
+            for(int i = 0; i<V;i++){
+                for(int j =0; j<V; j++){
+                    System.out.print(matrix[i][j]+" ");
+                }
+                System.out.println();
+            }
+        }
+}
+// Task0b
+import java.util.*;
+public class Task0b {
+    public int V;
+    private List<List<Integer>> adjList;
+    public Task0b(int vertices){
+        this.V = vertices;
+        this.adjList = new ArrayList<>(vertices);
+        for(int i =0; i<vertices;i++){
+            adjList.add(new ArrayList<>());
+        }
+
+    }
+    public void addEdge(int u, int v){
+        if(u<0||v<0||u>=V||v>=V||u==v) return;
+        adjList.get(u).add(v);
+    }
+    public void printList(){
+        System.out.println("Adjacent List:");
+        for (int i = 0; i < V; i++) {
+            System.out.println(i+"->");
+            for(int nb: adjList.get(i)){
+                System.out.print(nb+" ");
+            }
+            System.out.println();
+        }
+    }
+
+}
+// Task 1a
+public class Task1a {
+      public int V;
+        private int[][] matrix;
+
+        public Task1a(int vertices){
+            this.V = vertices;
+            this.matrix = new int[vertices][vertices];
+        }
+        public void addEdge(int u, int v){
+            if(u<0||v<0||u>=V||v>=V||u==v) return;
+            matrix[u][v] = 1;
+            matrix[v][u] = 1;
+        } 
+        public void printMatrix(){
+            System.out.println("Adjacency Matrix");
+            for(int i = 0; i<V;i++){
+                for(int j =0; j<V; j++){
+                    System.out.print(matrix[i][j]+" ");
+                }
+                System.out.println();
+            }
+        }
+}
+// Task 1b
+import java.util.*;
+public class Task1b {
+     public int V;
+    private List<List<Integer>> adjList;
+    public Task1b(int vertices){
+        this.V = vertices;
+        this.adjList = new ArrayList<>(vertices);
+        for(int i =0; i<vertices;i++){
+            adjList.add(new ArrayList<>());
+        }
+
+    }
+    public void addEdge(int u, int v){
+        if(u<0||v<0||u>=V||v>=V||u==v) return;
+        adjList.get(u).add(v);
+        adjList.get(v).add(u);
+    }
+    public void printList(){
+        System.out.println("Adjacent List:");
+        for (int i = 0; i < V; i++) {
+            System.out.println(i+"->");
+            for(int nb: adjList.get(i)){
+                System.out.print(nb+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+// Task 2a
+public class Task2a {
+    public int V;
+    private double[][] w;
+    public Task2a(int vertices){
+        this.V = vertices;
+        this.w = new double[vertices][vertices];
+    }
+    public void addEdges(int u, int v, double wt){
+        if (u==v) return;
+        if(u<0||v<0||u>=V||v>=V) return; 
+        w[u][v] = wt;
+        w[v][u] = wt;
+    }
+    public int argMaxWeightedDegree(){
+        int bestVertex = 0;
+        double bestSum = weightedDegree(0);
+        for(int i = 1 ;i<V; i++){
+            double sum = weightedDegree(i);
+            if (sum>bestSum||(sum==bestSum&&i<bestVertex)) {
+                bestSum = sum;
+                bestVertex = i;
+            }
+        }
+        return bestVertex;
+    }
+    public double weightedDegree(int i){
+        double sum = 0.0;
+        for(int j=0;j<V;j++) sum+= w[i][j];
+        return sum;
+    }
+}
+// Task 2b
+import java.util.*;
+public class Task2b {
+    public static class Edge{
+        int to; double wt;
+        Edge(int t, double w){
+            to = t;
+            wt = w;
+        }
+    }
+    private int V;
+    private List<List<Edge>> adj; 
+    public Task2b(int vertices){
+        this.V = vertices;
+        this.adj = new ArrayList<>(vertices);
+        for(int i =0; i<vertices;i++){
+            adj.add(new ArrayList<>());
+        }
+    }
+    public void addEdge(int u, int v , double wt){
+        if (u==v||u<0||v<0||u>=V||v>=V) {
+            return; 
+        }
+        adj.get(u).add(new Edge(v, wt));
+        adj.get(v).add(new Edge(u, wt));
+    }
+    public int argMaxWeightedDegree(){
+        int bestVertex = 0;
+        double bestSum = weightedDegree(0);
+        for (int i = 0; i < V; i++) {
+            double sum = weightedDegree(i);
+            if (sum>bestSum||(sum==bestSum&&i<bestVertex)) {
+                bestSum = sum;
+                bestVertex = i;
+            }
+        }
+        return bestVertex;
+    }
+    public double weightedDegree(int i ){
+        double sum = 0.0;
+        for(Edge e: adj.get(i)){
+            sum += e.wt;
+        }
+        return sum;
+    }
+}
+// Task 3a 
+public class Task3a {
+    private int V;
+    private double[][] w;
+    public Task3a(int vertices){
+        this.V = vertices;
+        this.w = new double[vertices][vertices];
+    }
+    public void addEdges(int u, int v, double wt){
+        if (u<0||v<0||u>=V||v>=V||u==v) {
+            w[u][v]=wt;
+        }
+    }
+    public int argMaxOutDegree(){
+        int best = 0;
+        int bestDeg = outDegree(0);
+        for (int i = 0; i < V; i++) {
+            int deg = outDegree(i);
+            if (deg>bestDeg||(deg==bestDeg&&i<best)) {
+                bestDeg = deg;
+                best = i;
+            }
+        }
+        return best;
+    }
+    public int outDegree(int u){
+        int count  = 0;
+        for(int v = 0; v<V;v++){
+            if(w[u][v]!=0.0) count++;
+        }
+        return count;
+    }
+    public int argMaxOutWeightSum(){
+        int best  =0;
+        double bestSum = outWeightSum(0);
+        for(int i =1; i<V;i++){
+            double sum = outWeightSum(i);
+            if(sum>bestSum||(sum==bestSum&&i<best)){
+                bestSum = sum; 
+                best = i;
+            }
+        }
+
+        return best;
+    }
+    public double outWeightSum(int u){
+        double s =0.0;
+        for(int v = 0; v< V;v++){
+            s+= w[u][v];
+        }
+        return s;
+    }
+}
+// Task 3b
+import java.util.*;
+public class Task3b {
+    private static class Edge{
+        int to; double wt; 
+        Edge(int t, double w){
+            to=t;
+            wt=w;
+        }
+    }
+    private int V;
+    private List<List<Edge>> adj;
+    public Task3b(int vertices){
+        this.V = vertices;
+        this.adj = new ArrayList<>(vertices);
+        for (int i = 0; i < vertices; i++) {
+            adj.add(new ArrayList<>());
+        }
+    }
+    public void addEdges(int u, int v, double wt){
+        if(u<0||v<0||u>=V||v>=V||u==v) return;
+        adj.get(u).add(new Edge(v, wt));
+    }
+    public int outDegree(int u){
+        return adj.get(u).size();
+    }
+    public int argMaxOutDegree(){
+        int best=0;
+        int bestDeg = outDegree(0);
+        for (int i = 1; i < V; i++) {
+            int deg = outDegree(i);
+            if (deg>bestDeg||(deg==bestDeg&&i<best)) {
+                best =  i; 
+                bestDeg = deg;
+            }
+        }
+        return best;
+    }
+    public double outWeightSums(int u ){
+        double s = 0.0;
+        for(Edge e:adj.get(u))s+=e.wt;
+        return s;
+    }
+    public int argMaxOutWeightSum(){
+        int best = 0;
+        double bestSum = outWeightSums(0);
+        for (int i = 1; i < V; i++) {
+            double sum = outWeightSums(i);
+            if (sum>bestSum||(sum==bestSum&&i<best)) {
+                best = i; 
+                bestSum = sum;
+            }
+        }
+        return best;
+    }
+}
+// Task 4a
+public class Task4a {
+    private int V;
+    private double[][] w;
+    public Task4a(int vertices){
+        this.V = vertices;
+        this.w = new double[vertices][vertices];
+    }
+    public void addEdges(int u,int v, double wt ){
+        if (u<0||v<0||u>=V||v>=V||u==v) return;
+        w[u][v] = wt;
+    }
+    public void makeUndirected(){
+        for (int i = 0; i < V; i++) {
+            for(int j = 0; j<V;j++){
+                if (w[i][j] != 0.0) {
+                    w[j][i] = w[i][j];
+                }
+            }
+        }
+    }
+    public void printMatrix(){
+        System.out.println();
+        for (int i = 0; i < w.length; i++) {
+            for (int j = 0; j < w.length; j++) {
+                System.out.print(w[i][j]+ " ");
+            }
+            System.out.println();
+        }
+    }
+}
+// Task 4b
+import java.util.*;
+public class Task4b {
+    public static class Edge{
+        int to; double wt;
+        Edge(int t, double w){
+            to = t;
+            wt = w;
+        }
+    }
+    private int V;
+    private final List<List<Edge>> adj;
+    public Task4b(int ver){
+        this.V = ver;
+        this.adj =  new ArrayList<>(ver);
+        for (int i = 0; i < ver; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+    }
+    public void addEdges(int u, int v, double wt){
+        if(u<0||v<0||u>=V||v>=V||u==v) return;
+        adj.get(u).add(new Edge(v, wt));
+    }
+
+    public void makeUndirected(){
+        for (int u = 0; u < V; u++) {
+            for(Edge e: new ArrayList<>(adj.get(u))){
+                int v = e.to;
+                double wt = e.wt;
+                boolean found = false;
+                for(Edge rev: adj.get(v)){
+                    if(rev.to == u&&rev.wt ==wt){
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found){
+                    adj.get(v).add(new Edge(u, wt));
+                }
+            }
+        }
+    }
+
+    public void printList(){
+        System.out.println("Adjacency List:");
+        for(int i=0;i<V;i++){
+            System.out.println(i+"->");
+            for(Edge e: adj.get(i)){
+                System.out.println("("+e.to+","+e.wt+")");
+            }
+            System.out.println();
+        }
+    }
+}
+// Tester Code for Task 0 and 1 
+public class UnweightedGraphTester {
+    public static void main(String[] args) {
+        int[][] edges = {
+            {0,1},{0,2},{0,3},{0,4},{0,5},
+            {1,2},{1,3},{1,5},
+            {2,3},{2,4},{2,6},
+            {3,4},{3,5},
+            {4,5},{4,6},
+            {5,6}
+        };
+        Task0b g0b = new Task0b(7);
+        Task0a g0a = new Task0a(7);
+        Task1a g1a = new Task1a(7);
+        Task1b g1b = new Task1b(7);
+        for(int[]e: edges){
+            g0a.addEdge(e[0], e[1]);
+            g0b.addEdge(e[0], e[1]);
+            g1a.addEdge(e[0], e[1]);
+            g1b.addEdge(e[0], e[1]);
+        }
+        System.out.println("Tester for 0a:");
+        g0a.printMatrix();
+        System.out.println("Tester for 0b:");
+        g0b.printList();
+        System.out.println("Tester for 1a:");
+        g1a.printMatrix();
+        System.out.println("Tester for 1b:");
+        g1b.printList();
+    }
+}   
+// Tester code for Task 2,3,5
+public class WeightedGraphTester {
+    public static void main(String args[]){
+        int[][] E = {
+        {0,1},{0,2},{0,3},{0,4},{0,5},
+        {1,2},{1,3},{1,5},
+        {2,3},{2,4},{2,6},
+        {3,4},{3,5},
+        {4,5},{4,6},
+        {5,6}
+    };
+
+        double[] W = {2.5,1.0,3.2,0.8,4.0, 1.7,2.1,0.5, 2.9,1.3,1.1, 3.6,0.7, 2.0,1.2, 2.4};
+        Task2a g2a = new Task2a(7);
+        Task2b g2b = new Task2b(7);
+        Task3a g3a = new Task3a(7);
+        Task3b g3b = new Task3b(7);
+        Task4a g4a = new Task4a(7);
+        Task4b g4b = new Task4b(7);
+        for(int i=0;i<E.length;i++){
+            g2a.addEdges(E[i][0],E[i][1],W[i]);
+            g2b.addEdge(E[i][0], E[i][1], W[i]);
+            g3a.addEdges(E[i][0], E[i][1], W[i]);
+            g3b.addEdges(E[i][0], E[i][1], W[i]);
+            g4a.addEdges(E[i][0], E[i][1], W[i]);
+            g4b.addEdges(E[i][0], E[i][1], W[i]);
+        }
+        System.out.println("Task2a: The best vertex with maximum weight is Vertex: " + g2a.argMaxWeightedDegree());
+        System.out.println("Task2b: The best vertex with maximum weight is Vertex: " + g2b.argMaxWeightedDegree());
+        
+        System.out.println("Task3a: The best vertex with maximum out-degree Vertex is : " + g3a.argMaxOutDegree());
+        System.out.println("Task3a: The best vertex with maximum out-wight Sum Vertex is : " + g3a.argMaxOutWeightSum());
+        System.out.println("Task3b: The best vertex with maximum out-degree Vertex is : " + g3b.argMaxOutDegree());
+        System.out.println("Task3b: The best vertex with maximum out-wight Sum Vertex is : " + g3b.argMaxOutWeightSum());
+
+        System.out.println("Task4a: Before (Directed):");
+        g4a.printMatrix();
+        
+        g4a.makeUndirected();
+        System.out.println("Task4a: After (Undirected):");
+        g4a.printMatrix();
+        
+        System.out.println("Task4b: Before (Directed):");
+        g4b.printList();
+        
+        g4b.makeUndirected();
+        System.out.println("Task4b After (Undirected):");
+        g4b.printList();
+
+        
+    };
+}

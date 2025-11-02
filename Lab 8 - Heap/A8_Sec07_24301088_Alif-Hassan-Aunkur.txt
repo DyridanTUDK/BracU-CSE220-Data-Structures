@@ -1,0 +1,198 @@
+//Task 1 
+public class MinHeap{
+    private int[] heap;
+    private int size;
+    private int capacity;
+
+    public MinHeap(int capacity){
+        this.capacity = capacity;
+        this.heap = new int[capacity];
+        this.size = 0;
+    }
+
+    public void insert(int val) {
+        if(size>= capacity){
+           System.out.println("Heap is full!");
+        }
+        heap[size] = val;
+        swim(size);
+        size++;
+    }
+    private void swim(int index){
+        int parent = (index-1)/2;
+        while(index>0&&heap[index]<heap[parent]){
+            swap(index,parent);
+            index = parent;
+            parent = (index-1)/2;
+        }
+    }
+    private void swap(int i , int j){
+        int temp = heap[i];
+        heap[i] = heap[j];
+        heap[j] = temp;
+    }
+    private void sink(int index){
+        int smallest = index;
+        int left = 2*index+1;
+        int right = 2*index+2;
+        if(left<size && heap[left]<heap[smallest]){
+            smallest = left;
+        }
+        if(right <size && heap[right]<heap[smallest]){
+            smallest = right;
+        }
+        if(smallest!=index){
+            swap(index, smallest);
+            sink(smallest);
+        }
+    }
+    public int[] sort(){
+        int[] sorted =  new int[size];
+        int originalSize = size;
+        for(int i =0;i<sorted.length;i++){
+            sorted[i] = extractMin();
+        }
+        size = originalSize;
+        return sorted;
+    }
+    public void printHeap(){
+        for(int i=0;i<size;i++){
+            System.out.print(heap[i]+" ");
+        }
+    }
+    public int extractMin(){
+        if(size==0){
+            System.out.println("Heap is empty");
+        }
+        int min = heap[0];
+        heap[0] = heap[size-1];
+        size--;
+        sink(0);
+        return min;
+    }
+    
+    public int[] getHeapArr(){
+    int[] arr =new int[size];
+    for(int i=0;i<size;i++){
+        arr[i] = heap[i];
+    }
+    return arr;
+    }
+}
+//Task 2
+public class MaxHeap {
+    private int[] heap;
+    private int size, capacity;
+    public MaxHeap(int capacity){
+        this.capacity = capacity;
+        this.heap = new int[capacity];
+        this.size = 0; 
+    }
+    public void insert(int val){
+        if(size>= capacity){
+            System.out.println("Heap is full");
+        }
+        heap[size] = val;
+        swim(size);
+        size++;
+    }
+    private void swim(int index){
+        int parent = (index-1)/2;
+        while(index>0&&heap[index]>heap[parent]){
+            swap(index,parent);
+            index = parent;
+            parent = (index-1)/2;
+        }
+    }
+    public int extractMax(){
+        if(size==0){
+            System.out.println("Heap is empty!");
+        }
+        int max = heap[0];
+        heap[0] = heap[size-1];
+        size--;
+        sink(0);
+        return max;
+    }
+    public void sink(int index){
+        int largest =  index;
+        int left =  2*index+1;
+        int right =  2*index+2;
+        if(left<size&&heap[left]>heap[largest]){
+            largest = left;
+        }
+        if(right<size&&heap[right]>heap[largest]){
+            largest = right;
+        }
+        if(largest!=index){
+            swap(index,largest);
+            sink(largest);
+        }
+    }
+    private void swap(int i, int j){
+        int temp = heap[i];
+        heap[i] = heap[j];
+        heap[j] = temp;
+    }
+    private int[] sort(){
+        int[] sorted =  new int[size];
+        int originalSize = size;
+        for(int i=0;i<sorted.length;i++){
+            sorted[i] = extractMax();
+        }
+        size = originalSize;
+        return sorted;
+    }
+    public void printHeap(){
+        for (int i = 0; i < size; i++) {
+            System.out.print(heap[i]+" ");
+        }
+        System.out.println();
+    }
+}
+//Task 3
+public class Task3 {
+    public static void main(String[] args) {
+        int[] tasks = {2,4,7,1,6};
+        int m = 4;
+        MinHeap heap = new MinHeap(4);
+        for(int i=0;i<m;i++){
+            heap.insert(0);
+        }
+        for(int task : tasks){
+            int load = heap.extractMin();
+            heap.insert(load+task);
+
+        }
+        System.out.print("Final Loads: [ ");
+        heap.printHeap();
+        System.out.print("]");
+        
+    }
+}
+//Task 4
+public class Task4 {
+    public static void main(String[] args){
+        int[] num = {4,10,2,8,6,7};
+        int k = 3;
+        int[] topK = findTopK(num, k);
+
+        System.out.print("Top "+k+" largest element: [");
+        for(int i =0;i<topK.length;i++){
+            System.out.print(topK[i]+" ");
+        }
+        System.out.println("]");
+    }
+    public static int[] findTopK(int[]nums,int k){
+        MaxHeap heap = new MaxHeap(nums.length);
+        for(int num:nums){
+            heap.insert(num);
+        }
+        int[] result = new int[k];
+        for (int i=0;i<k;i++){
+            result[i] = heap.extractMax();
+        }
+        return result;
+    }
+
+}
